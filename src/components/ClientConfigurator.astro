@@ -1,0 +1,92 @@
+---
+import { CLIENTS } from '../lib/clients';
+
+const defaultClient = CLIENTS[0];
+const placeholder = 'https://<this-site>';
+const firstSnippet = defaultClient.snippet(placeholder);
+---
+
+<div class="panel" id="client-configurator">
+  <div class="endpoint">
+    <span class="url" id="endpoint-url">https://&lt;this-site&gt;/mcp</span>
+    <button class="copy-btn" data-copy-target="#endpoint-url">Copy URL</button>
+  </div>
+
+  <div class="client-picker" role="tablist" aria-label="MCP client">
+    {CLIENTS.map((c, i) => (
+      <button
+        class="client-btn"
+        data-client={c.id}
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+      >{c.name}</button>
+    ))}
+  </div>
+
+  <div class="client-body">
+    <div class="detected" id="client-detected">{defaultClient.detected}</div>
+    <h4 id="client-title">{defaultClient.name}</h4>
+    <p id="client-intro">{defaultClient.intro}</p>
+
+    <ol class="client-steps" id="client-steps">
+      {defaultClient.steps.map((s) => <li>{s}</li>)}
+    </ol>
+
+    <div class="client-note" id="client-note" hidden></div>
+
+    <div class="code-wrap" id="client-cli-block" hidden>
+      <div class="code-head">
+        <span class="path"><span id="client-cli-label">CLI</span></span>
+        <button class="copy-btn" data-copy-target="#client-cli">Copy</button>
+      </div>
+      <pre><code id="client-cli"></code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="path">Project config — <span id="client-label">{defaultClient.configLabel}</span></span>
+        <button class="copy-btn" data-copy-target="#client-config">Copy</button>
+      </div>
+      <pre><code id="client-config">{firstSnippet}</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="path">Local bridge (stdio) — works when remote URLs are not supported</span>
+        <button class="copy-btn" data-copy-target="#client-local">Copy</button>
+      </div>
+      <pre><code id="client-local">{defaultClient.localSnippet(placeholder)}</code></pre>
+    </div>
+
+    <p style="font-size:13px;color:var(--dim)">
+      Config location: <code id="client-path">{defaultClient.configPath}</code> ·
+      <a id="client-docs" href={defaultClient.docs} target="_blank" rel="noopener" style="color:var(--teal)">vendor docs</a>
+    </p>
+  </div>
+</div>
+
+<script
+  id="client-configs"
+  type="application/json"
+  set:html={JSON.stringify(
+    Object.fromEntries(
+      CLIENTS.map((c) => [
+        c.id,
+        {
+          name: c.name,
+          detected: c.detected,
+          intro: c.intro,
+          configPath: c.configPath,
+          configLabel: c.configLabel,
+          snippet: c.snippet('__ORIGIN__'),
+          localSnippet: c.localSnippet('__ORIGIN__'),
+          cli: c.cli ? c.cli('__ORIGIN__') : null,
+          cliLabel: c.cliLabel ?? null,
+          steps: c.steps,
+          note: c.note ?? null,
+          docs: c.docs,
+        },
+      ])
+    )
+  ).replace(/</g, '\\u003c')}
+></script>
