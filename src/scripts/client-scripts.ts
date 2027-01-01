@@ -21,6 +21,30 @@
 
   setUpCopyButtons();
 
+  // ---------- mobile nav ----------
+  const navEl = document.querySelector<HTMLElement>('.nav');
+  const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-links a');
+  if (navEl && navToggle) {
+    const setOpen = (open: boolean) => {
+      navEl.classList.toggle('nav-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', () => {
+      setOpen(!navEl.classList.contains('nav-open'));
+    });
+    navLinks.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!navEl.contains(e.target as Node)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+
   // ---------- prompt tabs ----------
   const promptTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-prompt-tab]'));
   const promptPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-prompt-panel]'));
