@@ -7,11 +7,6 @@ const firstSnippet = defaultClient.snippet(placeholder);
 ---
 
 <div class="panel" id="client-configurator">
-  <div class="endpoint">
-    <span class="url" id="endpoint-url">https://&lt;this-site&gt;/mcp</span>
-    <button class="copy-btn" data-copy-target="#endpoint-url">Copy URL</button>
-  </div>
-
   <div class="client-picker" role="tablist" aria-label="MCP client">
     {CLIENTS.map((c, i) => (
       <button
@@ -24,8 +19,19 @@ const firstSnippet = defaultClient.snippet(placeholder);
   </div>
 
   <div class="client-body">
-    <div class="detected" id="client-detected">{defaultClient.detected}</div>
-    <h4 id="client-title">{defaultClient.name}</h4>
+    <div class="client-head">
+      <div>
+        <h4 id="client-title">{defaultClient.name}</h4>
+        <div class="detected" id="client-detected">
+          <span class="det-label">detects</span>
+          <code id="client-detected-value">{defaultClient.detected}</code>
+        </div>
+      </div>
+      <a id="client-docs" class="doc-link" href={defaultClient.docs} target="_blank" rel="noopener">
+        Vendor docs ↗
+      </a>
+    </div>
+
     <p id="client-intro">{defaultClient.intro}</p>
 
     <ol class="client-steps" id="client-steps">
@@ -34,34 +40,36 @@ const firstSnippet = defaultClient.snippet(placeholder);
 
     <div class="client-note" id="client-note" hidden></div>
 
-    <div class="code-wrap" id="client-cli-block" hidden>
-      <div class="code-head">
-        <span class="path"><span id="client-cli-label">CLI</span></span>
-        <button class="copy-btn" data-copy-target="#client-cli">Copy</button>
+    <div class="code-stack">
+      <div class="code-wrap" id="client-cli-block" hidden>
+        <div class="code-head">
+          <span class="path"><span class="dot-accent"></span><span id="client-cli-label">CLI</span></span>
+          <button class="copy-btn" data-copy-target="#client-cli">Copy</button>
+        </div>
+        <pre><code id="client-cli"></code></pre>
       </div>
-      <pre><code id="client-cli"></code></pre>
+
+      <div class="code-wrap">
+        <div class="code-head">
+          <span class="path"><span class="dot-accent"></span><span>Project config — <span id="client-label">{defaultClient.configLabel}</span></span></span>
+          <button class="copy-btn" data-copy-target="#client-config">Copy</button>
+        </div>
+        <pre><code id="client-config">{firstSnippet}</code></pre>
+      </div>
+
+      <div class="code-wrap muted-code">
+        <div class="code-head">
+          <span class="path"><span class="dot-accent dim"></span><span>Local bridge (stdio) — when remote URLs are not supported</span></span>
+          <button class="copy-btn" data-copy-target="#client-local">Copy</button>
+        </div>
+        <pre><code id="client-local">{defaultClient.localSnippet(placeholder)}</code></pre>
+      </div>
     </div>
 
-    <div class="code-wrap">
-      <div class="code-head">
-        <span class="path">Project config — <span id="client-label">{defaultClient.configLabel}</span></span>
-        <button class="copy-btn" data-copy-target="#client-config">Copy</button>
-      </div>
-      <pre><code id="client-config">{firstSnippet}</code></pre>
+    <div class="client-foot">
+      <span class="foot-label">Config location</span>
+      <code id="client-path">{defaultClient.configPath}</code>
     </div>
-
-    <div class="code-wrap">
-      <div class="code-head">
-        <span class="path">Local bridge (stdio) — works when remote URLs are not supported</span>
-        <button class="copy-btn" data-copy-target="#client-local">Copy</button>
-      </div>
-      <pre><code id="client-local">{defaultClient.localSnippet(placeholder)}</code></pre>
-    </div>
-
-    <p style="font-size:13px;color:var(--dim)">
-      Config location: <code id="client-path">{defaultClient.configPath}</code> ·
-      <a id="client-docs" href={defaultClient.docs} target="_blank" rel="noopener" style="color:var(--teal)">vendor docs</a>
-    </p>
   </div>
 </div>
 

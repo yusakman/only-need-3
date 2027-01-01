@@ -1,7 +1,7 @@
   import { copyText } from '../lib/copy';
 
   function setUpCopyButtons() {
-    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const target = btn.getAttribute('data-copy-target');
         const text = target
@@ -53,7 +53,7 @@
       if (el) el.textContent = text;
     };
     set('#client-title', c.name);
-    set('#client-detected', c.detected);
+    set('#client-detected-value', c.detected);
     set('#client-intro', c.intro);
     set('#client-path', c.configPath);
     set('#client-label', c.configLabel);

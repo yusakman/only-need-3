@@ -292,42 +292,51 @@ i think in 2027 you will probably only need these 3 elemental ones so your agent
           </p>
         </div>
 
-        <div class="mcp-grid">
-          <div>
-            <ul class="mcp-explainer">
-              <li>
-                <span class="n">1</span>
-                <div>
-                  <b>The server exposes the three skills as tools</b>
-                  <p><code>design_principles</code>, <code>project_goals</code>, <code>empirical_research</code>, plus <code>get_skill_file</code> for raw <code>SKILL.md</code>.</p>
-                </div>
-              </li>
-              <li>
-                <span class="n">2</span>
-                <div>
-                  <b>“Agent changes its own MCP config” — is that possible?</b>
-                  <p>Yes, and it is the normal path: an agent with file or shell access can write the config entry, or run a CLI like <code>claude mcp add</code>. This page gives it the exact prompt and per-client blocks — one-click, no server involvement.</p>
-                </div>
-              </li>
-              <li>
-                <span class="n">3</span>
-                <div>
-                  <b>What a browser cannot do</b>
-                  <p>A web page cannot write to your local filesystem or edit your agent's config directly. That is why the flow is: copy the block, or hand the prompt to the agent and let it write the file.</p>
-                </div>
-              </li>
-            </ul>
+        <ul class="mcp-explainer mcp-explainer-row">
+          <li>
+            <span class="n">1</span>
+            <div>
+              <b>The server exposes the three skills as tools</b>
+              <p><code>design_principles</code>, <code>project_goals</code>, <code>empirical_research</code>, plus <code>get_skill_file</code> for raw <code>SKILL.md</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div>
+              <b>“Agent changes its own MCP config” — is that possible?</b>
+              <p>Yes, and it is the normal path: an agent with file or shell access can write the config entry, or run a CLI like <code>claude mcp add</code>. This page gives it the exact prompt and per-client blocks — one-click, no server involvement.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div>
+              <b>What a browser cannot do</b>
+              <p>A web page cannot write to your local filesystem or edit your agent's config directly. That is why the flow is: copy the block, or hand the prompt to the agent and let it write the file.</p>
+            </div>
+          </li>
+        </ul>
 
-            <div class="code-wrap" style="margin-top:22px">
+        <div class="mcp-grid">
+          <div class="mcp-left">
+            <div class="code-wrap">
               <div class="code-head">
-                <span class="path">auto-install prompt — paste into the agent</span>
+                <span class="path"><span class="dot-accent"></span><span>auto-install prompt — paste into the agent</span></span>
                 <button class="copy-btn" data-copy-target="#agent-install-prompt">Copy prompt</button>
               </div>
               <pre><code id="agent-install-prompt">Enable JavaScript to generate the auto-install prompt for this site's origin, or copy the config block on the right.</code></pre>
             </div>
           </div>
 
-          <ClientConfigurator />
+          <div class="mcp-right">
+            <div class="endpoint">
+              <span class="ep-label">Endpoint</span>
+              <span class="url" id="endpoint-url">https://&lt;this-site&gt;/mcp</span>
+              <span class="ep-badge">Streamable HTTP</span>
+              <button class="copy-btn" data-copy-target="#endpoint-url">Copy URL</button>
+            </div>
+
+            <ClientConfigurator />
+          </div>
         </div>
       </div>
     </section>
